@@ -2,7 +2,7 @@ import data from './seed.json'
 import type {Store} from '../types/index'
 export const cats=[['IT we web','⌘'],['Dizaýn','✎'],['Ofis işleri','▤'],['Terjime','文'],['Wideo','▷'],['Marketing','◉']]
 export const defaultStore=():Store=>structuredClone(data) as Store
-const key='isle-v02-demo'
+const key='isle-v03-demo'
 export function loadDemo():Store{try{return JSON.parse(localStorage.getItem(key)||'null')||defaultStore()}catch{return defaultStore()}}
 export function saveDemo(s:Store){localStorage.setItem(key,JSON.stringify(s))}
 export function selectOffer(s:Store,id:string,offer:string):Store{
