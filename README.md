@@ -1,90 +1,87 @@
-# IŞLE — Türkmenistanyň freelance hyzmatlar bazary
+# IŞLE — Türkmenistanyň erkin hünärmenler bazary
 
-**Wersiýa: 0.2 (işläp düzülýän wersiýa, `v0.2` şahasy)**
+**Wersiýa: 0.3 — aýratyn iş kabinetleri**
 
-IŞLE müşderileri we özbaşdak hünärmenleri birleşdirýän türkmen dilindäki marketplace platformasydyr. Öňki HTML prototipiniň ýaşyl Bento Grid dizaýny saklandy, interfeýs React komponentlerine geçirildi. `main` şahasynda V0.1 öňküsi ýaly işleýär.
+IŞLE müşderileri we özbaşdak hünärmenleri birleşdirýän türkmen dilindäki web-platformadyr. Sargytlar biržasy bilen taýýar hyzmatlar katalogy bir ýerde işleýär.
+
+## Açmak
+
+- [V0.3 — täze synag görnüşi](https://stoun05.github.io/isle-freelance-tm/v0.3/)
+- [V0.3 — aýratyn administrator synagy](https://stoun05.github.io/isle-freelance-tm/v0.3/#admin-demo)
+- [V0.2 — öňki React görnüşi](https://stoun05.github.io/isle-freelance-tm/v0.2/)
+- [V0.1 — başlangyç HTML görnüşi](https://stoun05.github.io/isle-freelance-tm/)
+
+## Ulanyjylar üçin mümkinçilikler
+
+**Umumy bazar:** baş sahypa, sargytlar, hünärmenler, hyzmatlar katalogy, gözleg, kategoriýa we baha boýunça tertiplemek.
+
+**Müşderi:** aýratyn baş panel, täze sargyt, öz sargytlary, gelen teklipler, hünärmen saýlamak, taýýar hyzmat sargyt etmek, taslamalar, işi kabul etmek we baha bermek, habarlaşmak, profil sazlamalary.
+
+**Freelancer:** aýratyn baş panel, iş gözlemek, teklip ugratmak, öz teklipleriniň ýagdaýy, hyzmat döretmek, öz hyzmatlary, kabul edilen taslamalar, habarlaşmak, profil sazlamalary.
+
+**Administrator:** adaty rol saýlawyndan aýry synag paneli, sargytlary açmak we ýapmak, hünärmenleri katalogdan gizlemek we dikeltmek, hyzmatlary gizlemek we dikeltmek. Hakyky ulgamda administrator hukugy diňe maglumat binýadynyň eýesi tarapyndan berilýär. Şahsy habarlar admin üçin açylmaýar.
+
+Müşderi we freelancer bir hasap bilen iki aýratyn iş görnüşini ulanyp bilýärler. Bu görnüşler iş interfeýsini bölýär; maglumatlara hakyky ygtyýarlyk serwerdäki eýeçilik we RLS düzgünleri arkaly barlanýar.
 
 ## Tehnologiýalar
 
-| Bölek | Tehnologiýa | Maksady |
-|---|---|---|
-| Interfeýs | React + TypeScript | Komponentler, ýagdaý dolandyryşy, görnüş barlagy |
-| Build | Vite | Ösüş serweri we önümçilik build-i |
-| Dizaýn | Özboluşly CSS | V0.1 bilen laýyk, responsive Bento Grid |
-| Backend | Supabase | Registrasiýa, API, Realtime |
-| Maglumat binýady | PostgreSQL | Baglanyşykly maglumatlar we RLS |
-| Synag | Vitest + Testing Library | Ulanyjy amallaryny barlamak |
-
-## Häzirki mümkinçilikler
-
-- Baş sahypa, sargytlar, kategoriýalar, gözleg we baha boýunça tertiplemek.
-- Sargyt ýerleşdirmek; teklip bermek, teklip saýlamak, işi kabul etmek we baha.
-- Hyzmat katalogy, hyzmat goşmak we taýýar hyzmaty sargyt etmek.
-- Hünärmenleriň profilleri, müşderi we freelancer kabinetleri.
-- Habarlaşma; synag görnüşinde habarlaryň ýerli saklanyşy.
-- Synag admin paneli: sargytlary açmak/ýapmak, hünärmenleri çäklendirmek, hyzmatlary aýyrmak.
-- Supabase açarlary sazlananda: e-poçta arkaly registrasiýa we giriş, merkezi maglumatlar, habarlaryň Realtime täzelenişi.
-- Supabase üçin başlangyç SQL migrasiýa, maglumat goragy we serwerdäki atomar amallar.
+| Bölek | Ulanylýan tehnologiýa |
+|---|---|
+| Interfeýs | React, TypeScript |
+| Dizaýn | Özboluşly responsive CSS, Bento Grid |
+| Ýygnamak | Vite |
+| Serwer baglanyşygy | Supabase |
+| Maglumat binýady | PostgreSQL, RLS |
+| Awtomatiki synag | Vitest, Testing Library |
+| Synag ýerleşdirişi | GitHub Pages |
 
 ## Kompýuterde işletmek
 
-Node.js bilen npm gurnalan bolmaly.
+Node.js we npm gurnalan bolmaly.
 
 ```bash
-git clone -b v0.2 https://github.com/Stoun05/isle-freelance-tm.git
+git clone -b v0.3 https://github.com/Stoun05/isle-freelance-tm.git
 cd isle-freelance-tm
 npm ci
 npm run dev
-```
-
-Terminalda görkezilen ýerli salgyny açyň. Supabase sazlanmasa, programma özbaşdak synag görnüşinde işleýär.
-
-```bash
 npm test
 npm run build
-npm run preview
 ```
 
-## Hakyky backend-e geçirmek
+Terminalda görkezilen salgyny açyň. Supabase sazlanmasa ähli synag maglumatlary diňe brauzeriň LocalStorage ýadynda ýerleşýär. V0.2 maglumatlary üýtgedilmeýär.
 
-1. Täze **Supabase** taslamasyny dörediň. Öňden ulanylýan önümçilik maglumat binýadynda migrasiýany göni işletmäň.
-2. SQL Editor-da `supabase/migrations/0001_marketplace.sql` mazmunyny işlediň.
-3. `.env.example` nusgasyndan `.env.local` faýlyny dörediň.
-4. Supabase taslamaňyzyň salgysyny we açyk publishable (ýa-da anon) açaryny degişli setirlere ýazyň.
-5. Email tassyklamasynyň Redirect URL sazlamalaryna synag we önümçilik salgylaryny goşuň.
-6. Programmaňy täzeden işlediň; azyndan iki dürli synag hasaby bilen registrasiýa, sargyt, teklip, saýlama we habarlaşma amallaryny barlaň.
+## Supabase birikdirmek
 
-**Gizlin service_role açaryny, maglumat binýadynyň parolyny ýa-da gizlin açarlary frontend-e ýa-da GitHub-a ýazmaň.**
+1. Täze synag Supabase taslamasyny dörediň.
+2. SQL Editor-da `0001_marketplace.sql` we soňra `0002_admin_moderation.sql` migrasiýalaryny tertip boýunça işlediň. Öň ulanylan migrasiýany gaýtadan işletmäň.
+3. `.env.example` nusgasyndan `.env.local` dörediň, taslamanyň salgysyny we açyk açaryny ýazyň.
+4. E-poçta tassyklamasy üçin rugsat berlen gaýtadan ugrukdyryş salgylaryny sazlaň.
+5. Iki aýratyn synag hasaby dörediň we adamyň diňe öz maglumatyny üýtgedip bilýändigini barlaň.
+6. Diňe maglumat binýadynyň eýesi tassyklanan administrator ulanyjysynyň UUID belgisi bilen `public.market_admins` tablisasynda ýazgy döredýär. Adaty frontend arkaly administrator hukugyny almak mümkin däl.
+7. Admin amallary `moderate_marketplace` funksiýasynda täzeden barlanýar; amallar `moderation_log` tablisasynda ýazylýar.
 
-## Kod gurluşy
+Gizlin service_role açaryny we maglumat binýadynyň parolyny koda ýa-da GitHub-a ýerleşdirmäň.
 
-| Papka/faýl | Mazmuny |
+## Faýl gurluşy
+
+| Faýl | Mazmuny |
 |---|---|
-| src/App.tsx | React sahypalary, iş akymlary we ýagdaý dolandyryşy |
-| src/components/ui.tsx | Düwmeler, modal penjireler, başlyklar |
-| src/features/demo.ts | Synag maglumatlary we ýerli iş logikasy |
+| src/App.tsx | Sahypalar we esasy iş akymlary |
+| src/features/workspace.ts | Iş kabinetleri, menýular we interfeýs ygtyýarlyklary |
+| src/features/demo.ts | Synag maglumatlaryny ýerli saklamak |
 | src/features/seed.json | Başlangyç görkezme maglumatlary |
-| src/types/index.ts | TypeScript maglumat görnüşleri |
-| src/lib/supabase.ts | Supabase müşderi birikmesi |
-| src/lib/remote.ts | API amallary we maglumatlary okamak |
-| src/style.css | Responsive Bento Grid dizaýny |
-| supabase/migrations | PostgreSQL gurluşy we RLS düzgünleri |
-| tests | Awtomatiki interfeýs synaglary |
-| vite.config.ts | GitHub Pages üçin build sazlamasy |
+| src/lib/remote.ts | Supabase maglumat amallary |
+| src/components/ui.tsx | Gaýtadan ulanylýan komponentler |
+| src/style.css | Ekrana laýyklaşýan dizaýn |
+| supabase/migrations | Maglumat binýady we serwer ygtyýarlyklary |
+| tests | Awtomatiki synaglar |
 
-## Maglumat binýady
+## Häzirki çäklendirmeler
 
-`profiles`, `jobs`, `proposals`, `services`, `messages`, `reviews` tablisalary ulanylýar. Sargyt saýlamak, hyzmat sargyt etmek we işi tamamlamak SQL funksiýalarynda ýerine ýetirilýär. Şahsy habarlar diňe ugradyjy we kabul ediji üçin elýeterlidir.
-
-## Ýerleşdirmek
-
-Vite-de `base` parametri `/isle-freelance-tm/` görnüşinde sazlandy. GitHub Pages üçin `npm run build` netijesindäki `dist` papkasyny ýerleşdirmek gerek. Häzirki `main` şahasy we işleýän V0.1 saýty üýtgedilmedi. V0.2 aýratyn synagdan geçensoň GitHub Pages build çeşmesini üýtgetmek mümkin.
-
-## Çäklendirmeler
-
-- Supabase taslamasy heniz birikdirilmedi, SQL migrasiýanyň hakyky serwerdäki işleýşi entek barlanmady.
-- Hakyky admin ygtyýarlyklary, faýl ýüklemek, töleg integrasiýasy, bildirişler, spamdan gorag we reýting jemlemesi indiki tapgyr üçin.
-- Synag režimindäki ähli maglumatlar diňe şol brauzerde saklanýar; synag admin roly önümçilik üçin howpsuzlyk hökmünde ulanylmaly däl.
-- API bilen iki hasaply synag, RLS synagy, elýeterlilik we öndürijilik barlagy hakyky işe girizmezden öň zerur.
+- GitHub Pages görnüşi demonstrasion görnüşdir. Hakyky Supabase taslamasy birikdirilmedi; SQL migrasiýalaryny hakyky PostgreSQL serwerinde we birnäçe hasap bilen barlamak gerek.
+- Admin synag paneli hemmelere açyk, diňe ýerli maglumatlary üýtgedýär. Hakyky maglumatlaryň goragy däldir. Hakyky ulgamda admin ygtyýary serwerde barlanýar.
+- Hünärmeni gizlemek onuň hasabyny bloklamak däl; diňe katalogdan gizlemekdir.
+- Hakyky töleg, faýl tabşyrmak, şertnama, dawalary çözmek ulgamy we bildirişler entek goşulmady.
+- Önümçilige geçmezden öň serwer ygtyýarlyklary, hasaba alyş, habarlaşma, maglumat goragy we elýeterlilik barlagy hökmany.
 
 Resmi gollanmalar: [React](https://react.dev/), [Vite](https://vite.dev/), [Supabase](https://supabase.com/docs).
