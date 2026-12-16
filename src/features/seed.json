@@ -1,0 +1,260 @@
+{
+  "jobs": [
+    {
+      "id": "j1",
+      "title": "Kärhana üçin web-saýt döretmek",
+      "cat": "IT we web",
+      "price": 850,
+      "days": 7,
+      "desc": "Kiçi kärhana üçin mobil telefonlara laýyk, türkmen dilindäki 5 sahypalyk web-saýt gerek.",
+      "client": "Mekan Studio",
+      "status": "open",
+      "offers": [
+        {
+          "id": "o1",
+          "name": "Maksat Amanow",
+          "person": "f1",
+          "price": 780,
+          "days": 6,
+          "msg": "React bilen mobil görnüşli web-saýty taýýarlap bilerin.",
+          "state": "pending"
+        }
+      ]
+    },
+    {
+      "id": "j2",
+      "title": "Täze brend üçin logo dizaýny",
+      "cat": "Dizaýn",
+      "price": 250,
+      "days": 3,
+      "desc": "Täze söwda brendi üçin 3 sany logo warianty we asyl faýllar gerek.",
+      "client": "Aýna Market",
+      "status": "open",
+      "offers": []
+    },
+    {
+      "id": "j3",
+      "title": "Excel-de satuw hasabaty",
+      "cat": "Ofis işleri",
+      "price": 180,
+      "days": 2,
+      "desc": "Aýlyk satuw maglumatlaryny tertiplemek, formulalar we diagramma döretmek.",
+      "client": "Bagt Söwda",
+      "status": "open",
+      "offers": []
+    },
+    {
+      "id": "j4",
+      "title": "Rus dilinden türkmen diline terjime",
+      "cat": "Terjime",
+      "price": 120,
+      "days": 2,
+      "desc": "5 sahypalyk önüm düşündirişini türkmen diline terjime etmeli.",
+      "client": "Gül Studio",
+      "status": "open",
+      "offers": []
+    },
+    {
+      "id": "j5",
+      "title": "Instagram üçin wideo montaž",
+      "cat": "Wideo",
+      "price": 350,
+      "days": 4,
+      "desc": "Üç sany gysga wideo, subtitrler we sazlaşykly geçişler.",
+      "client": "Ýaz Media",
+      "status": "open",
+      "offers": []
+    },
+    {
+      "id": "j6",
+      "title": "Sosial media kontent meýilnamasy",
+      "cat": "Marketing",
+      "price": 300,
+      "days": 5,
+      "desc": "Bir aýlyk Instagram üçin 12 sany post meýilnamasy.",
+      "client": "Güneş Café",
+      "status": "open",
+      "offers": []
+    },
+    {
+      "id": "j7",
+      "title": "Önümleriň katalogyny taýýarlamak",
+      "cat": "Dizaýn",
+      "price": 400,
+      "days": 5,
+      "desc": "PDF katalog, 12 önüm we brend reňklerine laýyk dizaýn.",
+      "client": "Men",
+      "owner": true,
+      "status": "open",
+      "offers": [
+        {
+          "id": "o2",
+          "name": "Selbi Baýramowa",
+          "person": "f2",
+          "price": 380,
+          "days": 4,
+          "msg": "Katalogy çap we sanly görnüşde taýýarlaryn.",
+          "state": "pending"
+        },
+        {
+          "id": "o3",
+          "name": "Maksat Amanow",
+          "person": "f1",
+          "price": 400,
+          "days": 5,
+          "msg": "Düzedişleri hem goşup bilerin.",
+          "state": "pending"
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "f1",
+      "name": "Maksat Amanow",
+      "cat": "IT we web",
+      "role": "Frontend developer",
+      "city": "Aşgabat",
+      "skills": [
+        "React",
+        "HTML",
+        "TypeScript"
+      ],
+      "rate": 80,
+      "rating": "4.9",
+      "reviews": 28,
+      "about": "Responsive web-saýtlar, interaktiw web programmalary we awtomatlaşdyrma."
+    },
+    {
+      "id": "f2",
+      "name": "Selbi Baýramowa",
+      "cat": "Dizaýn",
+      "role": "Grafiki dizaýner",
+      "city": "Mary",
+      "skills": [
+        "Figma",
+        "Logo",
+        "Branding"
+      ],
+      "rate": 60,
+      "rating": "5.0",
+      "reviews": 19,
+      "about": "Brend identikasy, sosial media dizaýny we prezentasiýalar."
+    },
+    {
+      "id": "f3",
+      "name": "Arslan Orazow",
+      "cat": "Ofis işleri",
+      "role": "Excel hünärmeni",
+      "city": "Türkmenabat",
+      "skills": [
+        "Excel",
+        "Power Query",
+        "Word"
+      ],
+      "rate": 45,
+      "rating": "4.8",
+      "reviews": 34,
+      "about": "Hasabatlar, diagrammalar we maglumatlary awtomatlaşdyrmak."
+    },
+    {
+      "id": "f4",
+      "name": "Aýgül Hojamyradowa",
+      "cat": "Terjime",
+      "role": "Professional terjimeçi",
+      "city": "Daşoguz",
+      "skills": [
+        "Türkmençe",
+        "Rusça",
+        "Iňlisçe"
+      ],
+      "rate": 40,
+      "rating": "4.9",
+      "reviews": 22,
+      "about": "Işewürlik tekstleri, dokumentler we web mazmuny."
+    },
+    {
+      "id": "f5",
+      "name": "Kerim Döwletow",
+      "cat": "Wideo",
+      "role": "Wideo montažçy",
+      "city": "Aşgabat",
+      "skills": [
+        "Premiere",
+        "Montaž",
+        "Subtitr"
+      ],
+      "rate": 70,
+      "rating": "4.9",
+      "reviews": 16,
+      "about": "Reklama, sosial media we okuw wideolary."
+    }
+  ],
+  "services": [
+    {
+      "id": "s1",
+      "title": "Häzirki zaman web-saýt dizaýny",
+      "cat": "IT we web",
+      "person": "f1",
+      "price": 550,
+      "days": 5,
+      "cover": "< / >",
+      "desc": "Mobil görnüşli, tiz we özboluşly web-saýt."
+    },
+    {
+      "id": "s2",
+      "title": "Professional logo we brend",
+      "cat": "Dizaýn",
+      "person": "f2",
+      "price": 150,
+      "days": 3,
+      "cover": "Aa",
+      "desc": "Iki dizaýn warianty we wektor faýllary."
+    },
+    {
+      "id": "s3",
+      "title": "Excel hasabaty we dashboard",
+      "cat": "Ofis işleri",
+      "person": "f3",
+      "price": 100,
+      "days": 2,
+      "cover": "▥",
+      "desc": "Formulalar, tablisalar we görünýän diagrammalar."
+    },
+    {
+      "id": "s4",
+      "title": "Türkmençe, rusça we iňlisçe terjime",
+      "cat": "Terjime",
+      "person": "f4",
+      "price": 50,
+      "days": 2,
+      "cover": "A 文",
+      "desc": "Tekstiň takyk we düşnükli terjimesi."
+    },
+    {
+      "id": "s5",
+      "title": "Reels we gysga wideo montaž",
+      "cat": "Wideo",
+      "person": "f5",
+      "price": 140,
+      "days": 3,
+      "cover": "▶",
+      "desc": "Subtitrler, montaž we reňk sazlamasy."
+    }
+  ],
+  "chats": {
+    "f2": [
+      {
+        "from": "other",
+        "text": "Salam! Katalog taslamaňyz bilen gyzyklanýaryn."
+      }
+    ]
+  },
+  "profile": {
+    "name": "Synag ulanyjy",
+    "city": "Aşgabat",
+    "skills": "HTML, CSS, Excel",
+    "about": "Sanly hyzmatlary ýerine ýetirýärin."
+  },
+  "role": "customer"
+}

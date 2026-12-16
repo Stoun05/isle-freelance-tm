@@ -1,0 +1,48 @@
+// @vitest-environment jsdom
+import {beforeEach,afterEach,test,expect,vi} from 'vitest'
+import {render,screen,fireEvent,cleanup,within} from '@testing-library/react'
+import App from '../src/App'
+beforeEach(()=>{localStorage.clear();vi.stubGlobal('scrollTo',()=>{})})
+afterEach(()=>{cleanup();vi.unstubAllGlobals()})
+test('new job is visible in customer dashboard and persists',()=>{
+ render(<App/>)
+ fireEvent.click(screen.getByRole('button',{name:'Sargyt ýerleşdir',exact:true}))
+ const d=within(screen.getByRole('dialog'))
+ fireEvent.change(d.getByLabelText('Ady'),{target:{value:'Synag web taslamasy'}})
+ fireEvent.change(d.getByLabelText('Düşündiriş'),{target:{value:'Täze sahypa'}})
+ fireEvent.change(d.getByLabelText('Baha (TMT)'),{target:{value:'200'}})
+ fireEvent.change(d.getByLabelText('Möhlet (gün)'),{target:{value:'3'}})
+ fireEvent.click(d.getByRole('button',{name:'Ýerleşdir'}))
+ expect(screen.getByRole('heading',{name:'Synag web taslamasy'})).toBeTruthy()
+ expect(JSON.parse(localStorage.getItem('isle-v02-demo')!).jobs[0].title).toBe('Synag web taslamasy')
+})
+test('customer accepts seeded offer and completes a job',()=>{
+ render(<App/>)
+ fireEvent.click(screen.getByRole('button',{name:/Müşderi kabineti/}))
+ fireEvent.click(screen.getByRole('button',{name:'Giňişleýin'}))
+ let d=within(screen.getByRole('dialog'))
+ fireEvent.click(d.getAllByRole('button',{name:'Saýla'})[0])
+ expect(d.getByText('Işlenilýär')).toBeTruthy()
+ fireEvent.click(d.getByRole('button',{name:'Işi kabul et'}))
+ d=within(screen.getByRole('dialog'));fireEvent.change(d.getByLabelText('Pikiriňiz'),{target:{value:'Gowy'}})
+ fireEvent.click(d.getByRole('button',{name:'Tamamla'}))
+ expect(JSON.parse(localStorage.getItem('isle-v02-demo')!).jobs.find((j:{id:string})=>j.id==='j7').status).toBe('done')
+})
+test('freelancer submits an offer',()=>{
+ render(<App/>)
+ fireEvent.click(screen.getByRole('button',{name:/▣ Sargytlar/}))
+ fireEvent.click(screen.getAllByRole('button',{name:'Giňişleýin'})[0])
+ fireEvent.click(within(screen.getByRole('dialog')).getByRole('button',{name:'Teklip ber'}))
+ const d=within(screen.getByRole('dialog'))
+ fireEvent.change(d.getByLabelText('Iş meýilnamasy'),{target:{value:'Taýýar edip bilerin'}})
+ fireEvent.click(d.getByRole('button',{name:'Teklip ugrat'}))
+ expect(screen.getByRole('heading',{name:'Freelancer kabineti'})).toBeTruthy()
+ expect(JSON.parse(localStorage.getItem('isle-v02-demo')!).jobs[0].offers.some((o:{mine?:boolean})=>o.mine)).toBe(true)
+})
+test('chat messages are stored and displayed',()=>{
+ render(<App/>)
+ fireEvent.click(screen.getByRole('button',{name:/Habarlaşma/}))
+ fireEvent.change(screen.getByLabelText('Habar'),{target:{value:'Salam synag'}})
+ fireEvent.click(screen.getByRole('button',{name:'Ugrat'}))
+ expect(screen.getByText('Salam synag')).toBeTruthy()
+})

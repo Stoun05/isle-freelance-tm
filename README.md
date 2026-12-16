@@ -1,95 +1,90 @@
 # IŞLE — Türkmenistanyň freelance hyzmatlar bazary
 
-**Wersiýa: 0.1 (synag prototipi)**
+**Wersiýa: 0.2 (işläp düzülýän wersiýa, `v0.2` şahasy)**
 
-IŞLE — sargytçylary we işi ýerine ýetirýän özbaşdak hünärmenleri birleşdirýän türkmen dilindäki sanly platforma. Bu wersiýa sargyt, taýýar hyzmat we hünärmen saýlamak modellerini birleşdirýär.
+IŞLE müşderileri we özbaşdak hünärmenleri birleşdirýän türkmen dilindäki marketplace platformasydyr. Öňki HTML prototipiniň ýaşyl Bento Grid dizaýny saklandy, interfeýs React komponentlerine geçirildi. `main` şahasynda V0.1 öňküsi ýaly işleýär.
 
-## Esasy mümkinçilikler
+## Tehnologiýalar
 
-- Baş sahypa we kategoriýalar boýunça gözleg.
-- Sargyt ýerleşdirmek, býujet we möhlet kesgitlemek.
-- Sargytlara teklip bermek, teklipleri deňeşdirmek we ýerine ýetirijini saýlamak.
-- Taýýar hyzmatlaryň katalogy, hünärmenleriň profilleri.
-- Müşderi we özbaşdak hünärmen üçin aýratyn kabinetler.
-- Synag habarlaşmasy, işi kabul etmek we baha bermek.
-- Administrator paneli: sargytlary ýapmak, hünärmenleri çäklendirmek we hyzmatlary aýyrmak.
-- Telefon, planşet we kompýuter ekranlaryna uýgunlaşýan dizaýn.
+| Bölek | Tehnologiýa | Maksady |
+|---|---|---|
+| Interfeýs | React + TypeScript | Komponentler, ýagdaý dolandyryşy, görnüş barlagy |
+| Build | Vite | Ösüş serweri we önümçilik build-i |
+| Dizaýn | Özboluşly CSS | V0.1 bilen laýyk, responsive Bento Grid |
+| Backend | Supabase | Registrasiýa, API, Realtime |
+| Maglumat binýady | PostgreSQL | Baglanyşykly maglumatlar we RLS |
+| Synag | Vitest + Testing Library | Ulanyjy amallaryny barlamak |
 
-## Faýllaryň gurluşy
+## Häzirki mümkinçilikler
 
-| Faýl | Mazmuny |
-|---|---|
-| `index.html` | Programma sahypasynyň esasy gurluşy |
-| `style.css` | Dizaýn, ýerleşiş we ekrana uýgunlaşma |
-| `app.js` | Iş logikasy, synag maglumatlary we ulanyjy amallary |
-| `README.md` | Taslamany işletmek boýunça gollanma |
+- Baş sahypa, sargytlar, kategoriýalar, gözleg we baha boýunça tertiplemek.
+- Sargyt ýerleşdirmek; teklip bermek, teklip saýlamak, işi kabul etmek we baha.
+- Hyzmat katalogy, hyzmat goşmak we taýýar hyzmaty sargyt etmek.
+- Hünärmenleriň profilleri, müşderi we freelancer kabinetleri.
+- Habarlaşma; synag görnüşinde habarlaryň ýerli saklanyşy.
+- Synag admin paneli: sargytlary açmak/ýapmak, hünärmenleri çäklendirmek, hyzmatlary aýyrmak.
+- Supabase açarlary sazlananda: e-poçta arkaly registrasiýa we giriş, merkezi maglumatlar, habarlaryň Realtime täzelenişi.
+- Supabase üçin başlangyç SQL migrasiýa, maglumat goragy we serwerdäki atomar amallar.
 
 ## Kompýuterde işletmek
 
-1. Repozitoriýanyň nusgasyny göçüriň.
-2. `index.html` faýlyny brauzerde açyň.
-3. Ýa-da Python gurnalan bolsa, taslamanyň bukjasynda şu buýrugy işlediň:
+Node.js bilen npm gurnalan bolmaly.
 
 ```bash
-python -m http.server 8000
+git clone -b v0.2 https://github.com/Stoun05/isle-freelance-tm.git
+cd isle-freelance-tm
+npm ci
+npm run dev
 ```
 
-4. Brauzerde `http://localhost:8000` salgysyny açyň.
+Terminalda görkezilen ýerli salgyny açyň. Supabase sazlanmasa, programma özbaşdak synag görnüşinde işleýär.
 
-Taslama üçin goşmaça paketleri gurnamak zerur däl. HTML, CSS we JavaScript ulanylýar.
+```bash
+npm test
+npm run build
+npm run preview
+```
 
-## Synagdan geçirmek
+## Hakyky backend-e geçirmek
 
-1. Müşderi roluny saýlaň we täze sargyt ýerleşdiriň.
-2. Özbaşdak hünärmen roluna geçiň we açyk sargytlaryň birine teklip beriň.
-3. Müşderi kabinetindäki öňünden taýýarlanan sargydyň tekliplerinden birini saýlaň.
-4. Işi kabul ediň we baha beriň.
-5. Hyzmatlar katalogyndan hyzmat sargyt ediň.
-6. Habarlaşma bölüminde synag habaryny ýazyň.
-7. Administrator panelinde sargytlaryň we hünärmenleriň ýagdaýyny üýtgediň.
+1. Täze **Supabase** taslamasyny dörediň. Öňden ulanylýan önümçilik maglumat binýadynda migrasiýany göni işletmäň.
+2. SQL Editor-da `supabase/migrations/0001_marketplace.sql` mazmunyny işlediň.
+3. `.env.example` nusgasyndan `.env.local` faýlyny dörediň.
+4. Supabase taslamaňyzyň salgysyny we açyk publishable (ýa-da anon) açaryny degişli setirlere ýazyň.
+5. Email tassyklamasynyň Redirect URL sazlamalaryna synag we önümçilik salgylaryny goşuň.
+6. Programmaňy täzeden işlediň; azyndan iki dürli synag hasaby bilen registrasiýa, sargyt, teklip, saýlama we habarlaşma amallaryny barlaň.
+
+**Gizlin service_role açaryny, maglumat binýadynyň parolyny ýa-da gizlin açarlary frontend-e ýa-da GitHub-a ýazmaň.**
+
+## Kod gurluşy
+
+| Papka/faýl | Mazmuny |
+|---|---|
+| src/App.tsx | React sahypalary, iş akymlary we ýagdaý dolandyryşy |
+| src/components/ui.tsx | Düwmeler, modal penjireler, başlyklar |
+| src/features/demo.ts | Synag maglumatlary we ýerli iş logikasy |
+| src/features/seed.json | Başlangyç görkezme maglumatlary |
+| src/types/index.ts | TypeScript maglumat görnüşleri |
+| src/lib/supabase.ts | Supabase müşderi birikmesi |
+| src/lib/remote.ts | API amallary we maglumatlary okamak |
+| src/style.css | Responsive Bento Grid dizaýny |
+| supabase/migrations | PostgreSQL gurluşy we RLS düzgünleri |
+| tests | Awtomatiki interfeýs synaglary |
+| vite.config.ts | GitHub Pages üçin build sazlamasy |
+
+## Maglumat binýady
+
+`profiles`, `jobs`, `proposals`, `services`, `messages`, `reviews` tablisalary ulanylýar. Sargyt saýlamak, hyzmat sargyt etmek we işi tamamlamak SQL funksiýalarynda ýerine ýetirilýär. Şahsy habarlar diňe ugradyjy we kabul ediji üçin elýeterlidir.
+
+## Ýerleşdirmek
+
+Vite-de `base` parametri `/isle-freelance-tm/` görnüşinde sazlandy. GitHub Pages üçin `npm run build` netijesindäki `dist` papkasyny ýerleşdirmek gerek. Häzirki `main` şahasy we işleýän V0.1 saýty üýtgedilmedi. V0.2 aýratyn synagdan geçensoň GitHub Pages build çeşmesini üýtgetmek mümkin.
 
 ## Çäklendirmeler
 
-- Maglumatlar diňe häzirki brauzeriň ýerli ýadynda (`localStorage`) saklanýar.
-- Ulanyjylar, rollar, reýtingler we başlangyç sargytlar demonstrasion maksat üçin ulanylýar.
-- Hakyky registrasiýa, merkezi maglumat binýady we dürli enjamlaryň arasynda habarlaşma bu wersiýada ýok.
-- Hakyky töleg, bank integrasiýasy we goragly geleşik ulgamy goşulmady.
-- Administrator roly synag üçin açyk; önümçilik howpsuzlygy hökmünde ulanmaly däl.
-- Başlangyç maglumatlary gaýtarmak üçin menýudaky «Synag maglumatlaryny täzele» düwmesini ulanyň. Şol brauzerde goşulan synag maglumatlary aýrylar.
+- Supabase taslamasy heniz birikdirilmedi, SQL migrasiýanyň hakyky serwerdäki işleýşi entek barlanmady.
+- Hakyky admin ygtyýarlyklary, faýl ýüklemek, töleg integrasiýasy, bildirişler, spamdan gorag we reýting jemlemesi indiki tapgyr üçin.
+- Synag režimindäki ähli maglumatlar diňe şol brauzerde saklanýar; synag admin roly önümçilik üçin howpsuzlyk hökmünde ulanylmaly däl.
+- API bilen iki hasaply synag, RLS synagy, elýeterlilik we öndürijilik barlagy hakyky işe girizmezden öň zerur.
 
-## Geljekki ösüş
-
-- Ulanyjylaryň hakyky hasaba alnyşy we ygtybarly şahsyýet barlagy.
-- Serwer, merkezi maglumat binýady we ygtyýarlyk dolandyryşy.
-- Hakyky wagtlaýyn habarlaşma we faýl alyşmak.
-- Hukuk we bank talaplary barlanandan soň töleg ulgamynyň integrasiýasy.
-
-Bu wersiýa işewürlik konsepsiýasyny synagdan geçirmek üçin niýetlenendir.
-
-## Bölümler boýunça funksiýalar
-
-| Bölüm | Ýerine ýetirilýän amallar |
-|---|---|
-| Baş sahypa | Açyk sargytlaryň we hünärmenleriň sany; kategoriýalar; täze sargytlar; hyzmatlar we hünärmenler. |
-| Sargytlar | Kategoriýa, söz we baha boýunça gözleg; sargydyň jikme-jiklikleri; täze sargyt ýerleşdirmek. |
-| Hyzmatlar katalogy | Taýýar hyzmatlaryň bahasy, möhleti we düşündirişi; hyzmaty saýlamak we sargyt döretmek. |
-| Hünärmenler | Hünärmeniň profili, ýerleşýän şäheri, başarnyklary, sagatlyk bahasy, synag reýtingi we hyzmatlary. |
-| Müşderi kabineti | Öz sargytlaryna seretmek; teklipleri deňeşdirmek; ýerine ýetirijini saýlamak; sargydy ýapmak; işi kabul etmek we synag bahasyny bermek. |
-| Özbaşdak hünärmen kabineti | Berlen teklipleri görmek; täze sargytlara teklip ugratmak; öz hyzmatyny kataloga goşmak; profil sazlamalary. |
-| Habarlaşma | Hünärmen saýlamak we ýerli synag habarlaryny ýazmak. |
-| Administrator paneli | Sargytlary görmek, ýapmak we gaýtadan açmak; hünärmenleri çäklendirmek ýa-da dikeltmek; hyzmaty katalogdan aýyrmak. |
-
-## Sargydyň ýagdaýlary
-
-- **Açyk:** täze teklipler kabul edilýär.
-- **Işlenilýär:** ýerine ýetiriji saýlandy ýa-da taýýar hyzmat sargyt edildi.
-- **Tamamlandy:** müşderi işi kabul etdi.
-- **Ýapyldy:** sargyt işjeň däl.
-
-## Tehniki gurluş
-
-Programma `HTML`, `CSS` we `JavaScript` bilen ýazylan. Maglumatlar brauzeriň `localStorage` ýadynda saklanýar. Prototipi statik web hostingde ýerleşdirip bolýar; serwer ýa-da maglumat binýady talap etmeýär.
-
-## Saýtyň synag salgysy
-
-[IŞLE — synag saýty](https://isle-freelance-tm.shagulay58.chatgpt.site)
+Resmi gollanmalar: [React](https://react.dev/), [Vite](https://vite.dev/), [Supabase](https://supabase.com/docs).

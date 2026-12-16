@@ -1,0 +1,9 @@
+export type Role='customer'|'freelancer'|'admin'
+export type Status='open'|'progress'|'done'|'closed'
+export type Offer={id:string;name:string;person?:string;price:number;days:number;msg:string;state:'pending'|'accepted'|'rejected';mine?:boolean}
+export type Job={id:string;title:string;cat:string;price:number;days:number;desc:string;client:string;status:Status;owner?:boolean;offers:Offer[];review?:{rating:string;review:string}}
+export type Person={id:string;name:string;cat:string;role:string;city:string;skills:string[];rate:number;rating:string;reviews:number;about:string;blocked?:boolean;mine?:boolean}
+export type Service={id:string;title:string;cat:string;person:string;price:number;days:number;cover:string;desc:string;mine?:boolean}
+export type Message={from:'me'|'other';text:string}
+export type Profile={name:string;city:string;skills:string;about:string}
+export type Store={jobs:Job[];people:Person[];services:Service[];chats:Record<string,Message[]>;profile:Profile;role:Role}
