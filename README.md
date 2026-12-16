@@ -93,3 +93,12 @@ Programma `HTML`, `CSS` we `JavaScript` bilen ýazylan. Maglumatlar brauzeriň `
 ## Saýtyň synag salgysy
 
 [IŞLE — synag saýty](https://isle-freelance-tm.shagulay58.chatgpt.site)
+
+
+## V0.3 — aýratyn iş kabinetleri
+
+- [Täze synag görnüşi](https://stoun05.github.io/isle-freelance-tm/v0.3/)
+- [Aýratyn admin synagy](https://stoun05.github.io/isle-freelance-tm/v0.3/#admin-demo)
+- [Çeşme kody we türkmençe düşündiriş](https://github.com/Stoun05/isle-freelance-tm/tree/v0.3)
+
+Müşderi we freelancer kabinetleri aýratyn menýulara bölündi. Admin paneli adaty rol saýlawyndan aýryldy. Sargytlar, teklipler, hyzmatlar, habarlaşma we moderasiýa synag maglumatlary bilen işleýär. Hakyky Supabase birikmesi we töleg entek işjeň däl. Öňki görnüşler saklandy.
