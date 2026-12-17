@@ -1,104 +1,94 @@
-# IŞLE — Türkmenistanyň freelance hyzmatlar bazary
+# IŞLE — Türkmenistanyň erkin hünärmenler bazary
 
-**Wersiýa: 0.1 (synag prototipi)**
+**Wersiýa: 0.3 — aýratyn iş kabinetleri**
 
-IŞLE — sargytçylary we işi ýerine ýetirýän özbaşdak hünärmenleri birleşdirýän türkmen dilindäki sanly platforma. Bu wersiýa sargyt, taýýar hyzmat we hünärmen saýlamak modellerini birleşdirýär.
+IŞLE müşderileri we özbaşdak hünärmenleri birleşdirýän türkmen dilindäki web-platformadyr. Sargytlar biržasy bilen taýýar hyzmatlar katalogy bir ýerde işleýär.
 
-## Esasy mümkinçilikler
+## Açmak
 
-- Baş sahypa we kategoriýalar boýunça gözleg.
-- Sargyt ýerleşdirmek, býujet we möhlet kesgitlemek.
-- Sargytlara teklip bermek, teklipleri deňeşdirmek we ýerine ýetirijini saýlamak.
-- Taýýar hyzmatlaryň katalogy, hünärmenleriň profilleri.
-- Müşderi we özbaşdak hünärmen üçin aýratyn kabinetler.
-- Synag habarlaşmasy, işi kabul etmek we baha bermek.
-- Administrator paneli: sargytlary ýapmak, hünärmenleri çäklendirmek we hyzmatlary aýyrmak.
-- Telefon, planşet we kompýuter ekranlaryna uýgunlaşýan dizaýn.
+- [Esasy IŞLE web-saýty — V0.3](https://stoun05.github.io/isle-freelance-tm/)
+- [Administrator synagy](https://stoun05.github.io/isle-freelance-tm/#admin-demo)
+- [Çeşme kody](https://github.com/Stoun05/isle-freelance-tm/tree/main/source)
 
-## Faýllaryň gurluşy
+Esasy `main` şahasynda iň täze V0.3 görnüşi ýerleşýär. Öňki wersiýalaryň kod üýtgeşmeleri Git taryhynda saklanýar.
 
-| Faýl | Mazmuny |
+## Ulanyjylar üçin mümkinçilikler
+
+**Umumy bazar:** baş sahypa, sargytlar, hünärmenler, hyzmatlar katalogy, gözleg, kategoriýa we baha boýunça tertiplemek.
+
+**Müşderi:** aýratyn baş panel, täze sargyt, öz sargytlary, gelen teklipler, hünärmen saýlamak, taýýar hyzmat sargyt etmek, taslamalar, işi kabul etmek we baha bermek, habarlaşmak, profil sazlamalary.
+
+**Freelancer:** aýratyn baş panel, iş gözlemek, teklip ugratmak, öz teklipleriniň ýagdaýy, hyzmat döretmek, öz hyzmatlary, kabul edilen taslamalar, habarlaşmak, profil sazlamalary.
+
+**Administrator:** adaty rol saýlawyndan aýry synag paneli, sargytlary açmak we ýapmak, hünärmenleri katalogdan gizlemek we dikeltmek, hyzmatlary gizlemek we dikeltmek. Hakyky ulgamda administrator hukugy diňe maglumat binýadynyň eýesi tarapyndan berilýär. Şahsy habarlar admin üçin açylmaýar.
+
+Müşderi we freelancer bir hasap bilen iki aýratyn iş görnüşini ulanyp bilýärler. Bu görnüşler iş interfeýsini bölýär; maglumatlara hakyky ygtyýarlyk serwerdäki eýeçilik we RLS düzgünleri arkaly barlanýar.
+
+## Tehnologiýalar
+
+| Bölek | Ulanylýan tehnologiýa |
 |---|---|
-| `index.html` | Programma sahypasynyň esasy gurluşy |
-| `style.css` | Dizaýn, ýerleşiş we ekrana uýgunlaşma |
-| `app.js` | Iş logikasy, synag maglumatlary we ulanyjy amallary |
-| `README.md` | Taslamany işletmek boýunça gollanma |
+| Interfeýs | React, TypeScript |
+| Dizaýn | Özboluşly responsive CSS, Bento Grid |
+| Ýygnamak | Vite |
+| Serwer baglanyşygy | Supabase |
+| Maglumat binýady | PostgreSQL, RLS |
+| Awtomatiki synag | Vitest, Testing Library |
+| Synag ýerleşdirişi | GitHub Pages |
 
 ## Kompýuterde işletmek
 
-1. Repozitoriýanyň nusgasyny göçüriň.
-2. `index.html` faýlyny brauzerde açyň.
-3. Ýa-da Python gurnalan bolsa, taslamanyň bukjasynda şu buýrugy işlediň:
+Node.js we npm gurnalan bolmaly.
 
 ```bash
-python -m http.server 8000
+git clone https://github.com/Stoun05/isle-freelance-tm.git
+cd isle-freelance-tm/source
+npm ci
+npm run dev
+npm test
+npm run build
 ```
 
-4. Brauzerde `http://localhost:8000` salgysyny açyň.
+Terminalda görkezilen salgyny açyň. Supabase sazlanmasa ähli synag maglumatlary diňe brauzeriň LocalStorage ýadynda ýerleşýär. V0.2-niň ýerli synag maglumatlary üýtgedilmeýär.
 
-Taslama üçin goşmaça paketleri gurnamak zerur däl. HTML, CSS we JavaScript ulanylýar.
+## Supabase birikdirmek
 
-## Synagdan geçirmek
+1. Täze synag Supabase taslamasyny dörediň.
+2. SQL Editor-da `0001_marketplace.sql` we soňra `0002_admin_moderation.sql` migrasiýalaryny tertip boýunça işlediň. Öň ulanylan migrasiýany gaýtadan işletmäň.
+3. `.env.example` nusgasyndan `.env.local` dörediň, taslamanyň salgysyny we açyk açaryny ýazyň.
+4. E-poçta tassyklamasy üçin rugsat berlen gaýtadan ugrukdyryş salgylaryny sazlaň.
+5. Iki aýratyn synag hasaby dörediň we adamyň diňe öz maglumatyny üýtgedip bilýändigini barlaň.
+6. Diňe maglumat binýadynyň eýesi tassyklanan administrator ulanyjysynyň UUID belgisi bilen `public.market_admins` tablisasynda ýazgy döredýär. Adaty frontend arkaly administrator hukugyny almak mümkin däl.
+7. Admin amallary `moderate_marketplace` funksiýasynda täzeden barlanýar; amallar `moderation_log` tablisasynda ýazylýar.
 
-1. Müşderi roluny saýlaň we täze sargyt ýerleşdiriň.
-2. Özbaşdak hünärmen roluna geçiň we açyk sargytlaryň birine teklip beriň.
-3. Müşderi kabinetindäki öňünden taýýarlanan sargydyň tekliplerinden birini saýlaň.
-4. Işi kabul ediň we baha beriň.
-5. Hyzmatlar katalogyndan hyzmat sargyt ediň.
-6. Habarlaşma bölüminde synag habaryny ýazyň.
-7. Administrator panelinde sargytlaryň we hünärmenleriň ýagdaýyny üýtgediň.
+Gizlin service_role açaryny we maglumat binýadynyň parolyny koda ýa-da GitHub-a ýerleşdirmäň.
 
-## Çäklendirmeler
+## Faýl gurluşy
 
-- Maglumatlar diňe häzirki brauzeriň ýerli ýadynda (`localStorage`) saklanýar.
-- Ulanyjylar, rollar, reýtingler we başlangyç sargytlar demonstrasion maksat üçin ulanylýar.
-- Hakyky registrasiýa, merkezi maglumat binýady we dürli enjamlaryň arasynda habarlaşma bu wersiýada ýok.
-- Hakyky töleg, bank integrasiýasy we goragly geleşik ulgamy goşulmady.
-- Administrator roly synag üçin açyk; önümçilik howpsuzlygy hökmünde ulanmaly däl.
-- Başlangyç maglumatlary gaýtarmak üçin menýudaky «Synag maglumatlaryny täzele» düwmesini ulanyň. Şol brauzerde goşulan synag maglumatlary aýrylar.
+Çeşme kodlary `source/` papkasynda; esasy `index.html` we `assets/` GitHub Pages üçin ýygnalan faýllardyr.
 
-## Geljekki ösüş
-
-- Ulanyjylaryň hakyky hasaba alnyşy we ygtybarly şahsyýet barlagy.
-- Serwer, merkezi maglumat binýady we ygtyýarlyk dolandyryşy.
-- Hakyky wagtlaýyn habarlaşma we faýl alyşmak.
-- Hukuk we bank talaplary barlanandan soň töleg ulgamynyň integrasiýasy.
-
-Bu wersiýa işewürlik konsepsiýasyny synagdan geçirmek üçin niýetlenendir.
-
-## Bölümler boýunça funksiýalar
-
-| Bölüm | Ýerine ýetirilýän amallar |
+| Faýl | Mazmuny |
 |---|---|
-| Baş sahypa | Açyk sargytlaryň we hünärmenleriň sany; kategoriýalar; täze sargytlar; hyzmatlar we hünärmenler. |
-| Sargytlar | Kategoriýa, söz we baha boýunça gözleg; sargydyň jikme-jiklikleri; täze sargyt ýerleşdirmek. |
-| Hyzmatlar katalogy | Taýýar hyzmatlaryň bahasy, möhleti we düşündirişi; hyzmaty saýlamak we sargyt döretmek. |
-| Hünärmenler | Hünärmeniň profili, ýerleşýän şäheri, başarnyklary, sagatlyk bahasy, synag reýtingi we hyzmatlary. |
-| Müşderi kabineti | Öz sargytlaryna seretmek; teklipleri deňeşdirmek; ýerine ýetirijini saýlamak; sargydy ýapmak; işi kabul etmek we synag bahasyny bermek. |
-| Özbaşdak hünärmen kabineti | Berlen teklipleri görmek; täze sargytlara teklip ugratmak; öz hyzmatyny kataloga goşmak; profil sazlamalary. |
-| Habarlaşma | Hünärmen saýlamak we ýerli synag habarlaryny ýazmak. |
-| Administrator paneli | Sargytlary görmek, ýapmak we gaýtadan açmak; hünärmenleri çäklendirmek ýa-da dikeltmek; hyzmaty katalogdan aýyrmak. |
+| src/App.tsx | Sahypalar we esasy iş akymlary |
+| src/features/workspace.ts | Iş kabinetleri, menýular we interfeýs ygtyýarlyklary |
+| src/features/demo.ts | Synag maglumatlaryny ýerli saklamak |
+| src/features/seed.json | Başlangyç görkezme maglumatlary |
+| src/lib/remote.ts | Supabase maglumat amallary |
+| src/components/ui.tsx | Gaýtadan ulanylýan komponentler |
+| src/style.css | Ekrana laýyklaşýan dizaýn |
+| supabase/migrations | Maglumat binýady we serwer ygtyýarlyklary |
+| tests | Awtomatiki synaglar |
 
-## Sargydyň ýagdaýlary
+## GitHub Pages täzelenişi
 
-- **Açyk:** täze teklipler kabul edilýär.
-- **Işlenilýär:** ýerine ýetiriji saýlandy ýa-da taýýar hyzmat sargyt edildi.
-- **Tamamlandy:** müşderi işi kabul etdi.
-- **Ýapyldy:** sargyt işjeň däl.
+`source/` papkasynda `npm test` we `npm run build` ýerine ýetiriň. `source/dist/` papkasyndaky `index.html` we `assets/` faýllaryny repozitoriýanyň esasy papkasyna geçiriň. GitHub Pages `main` şahanyň kök papkasyndan işleýär. Öňki `/v0.2/` we `/v0.3/` salgylary esasy saýta ugrukdyrýar.
 
-## Tehniki gurluş
+## Häzirki çäklendirmeler
 
-Programma `HTML`, `CSS` we `JavaScript` bilen ýazylan. Maglumatlar brauzeriň `localStorage` ýadynda saklanýar. Prototipi statik web hostingde ýerleşdirip bolýar; serwer ýa-da maglumat binýady talap etmeýär.
+- GitHub Pages görnüşi demonstrasion görnüşdir. Hakyky Supabase taslamasy birikdirilmedi; SQL migrasiýalaryny hakyky PostgreSQL serwerinde we birnäçe hasap bilen barlamak gerek.
+- Admin synag paneli hemmelere açyk, diňe ýerli maglumatlary üýtgedýär. Hakyky maglumatlaryň goragy däldir. Hakyky ulgamda admin ygtyýary serwerde barlanýar.
+- Hünärmeni gizlemek onuň hasabyny bloklamak däl; diňe katalogdan gizlemekdir.
+- Hakyky töleg, faýl tabşyrmak, şertnama, dawalary çözmek ulgamy we bildirişler entek goşulmady.
+- Önümçilige geçmezden öň serwer ygtyýarlyklary, hasaba alyş, habarlaşma, maglumat goragy we elýeterlilik barlagy hökmany.
 
-## Saýtyň synag salgysy
-
-[IŞLE — synag saýty](https://isle-freelance-tm.shagulay58.chatgpt.site)
-
-
-## V0.3 — aýratyn iş kabinetleri
-
-- [Täze synag görnüşi](https://stoun05.github.io/isle-freelance-tm/v0.3/)
-- [Aýratyn admin synagy](https://stoun05.github.io/isle-freelance-tm/v0.3/#admin-demo)
-- [Çeşme kody we türkmençe düşündiriş](https://github.com/Stoun05/isle-freelance-tm/tree/v0.3)
-
-Müşderi we freelancer kabinetleri aýratyn menýulara bölündi. Admin paneli adaty rol saýlawyndan aýryldy. Sargytlar, teklipler, hyzmatlar, habarlaşma we moderasiýa synag maglumatlary bilen işleýär. Hakyky Supabase birikmesi we töleg entek işjeň däl. Öňki görnüşler saklandy.
+Resmi gollanmalar: [React](https://react.dev/), [Vite](https://vite.dev/), [Supabase](https://supabase.com/docs).

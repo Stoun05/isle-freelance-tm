@@ -1,0 +1,5 @@
+import type {ReactNode} from 'react'
+export function Button({children,onClick,kind='primary',type='button',disabled=false}:{children:ReactNode;onClick?:()=>void;kind?:string;type?:'button'|'submit';disabled?:boolean}){return <button className={'btn '+kind} type={type} onClick={onClick} disabled={disabled}>{children}</button>}
+export function Heading({title,sub,action}:{title:string;sub:string;action?:ReactNode}){return <div className="heading"><div><h2>{title}</h2><p>{sub}</p></div>{action}</div>}
+export function Modal({title,onClose,children}:{title:string;onClose:()=>void;children:ReactNode}){return <div className="overlay" onClick={onClose}><section className="modal-v2" role="dialog" aria-modal="true" aria-label={title} onClick={e=>e.stopPropagation()} onKeyDown={e=>{if(e.key==='Escape')onClose()}}><div className="modal-head"><h2>{title}</h2><button className="close" aria-label="Ýap" onClick={onClose}>×</button></div>{children}</section></div>}
+export function Empty({children}:{children:ReactNode}){return <div className="empty">{children}</div>}
